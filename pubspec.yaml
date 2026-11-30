@@ -1,0 +1,5 @@
+name: kittenly
+description: A teaching prototype for the Kittenly project.
+publish_to: none
+environment:
+  sdk: '>=3.9.0 <4.0.0'

@@ -1,0 +1,27 @@
+# SDK metadata and build output
+.dart_tool/
+.packages
+.pub-cache/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.p12
+*.jks
+*.keystore
+key.properties
+local.properties
+secrets/
