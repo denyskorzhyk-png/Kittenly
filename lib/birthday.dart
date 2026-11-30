@@ -10,10 +10,16 @@ final class Birthday {
   final int day;
 
   /// Uses February 28 in common years. Kittenly has yet to validate this rule.
+  /// Compares civil dates in the reference's calendar, independent of time.
   DateTime nextOnOrAfter(DateTime reference) {
-    var candidate = _inYear(reference.year);
-    if (candidate.isBefore(reference)) {
-      candidate = _inYear(reference.year + 1);
+    final referenceDay = DateTime.utc(
+      reference.year,
+      reference.month,
+      reference.day,
+    );
+    var candidate = _inYear(referenceDay.year);
+    if (candidate.isBefore(referenceDay)) {
+      candidate = _inYear(referenceDay.year + 1);
     }
     return candidate;
   }

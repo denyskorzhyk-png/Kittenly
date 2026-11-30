@@ -4,6 +4,16 @@ import 'checks.dart';
 
 void checkLocalCore() {
   final birthday = Birthday(1, 2);
+  check(
+    birthday.nextOnOrAfter(DateTime.utc(2027, 1, 2, 12)) ==
+        DateTime.utc(2027, 1, 2),
+    'a birthday remains current after midnight on the same day',
+  );
+  check(
+    birthday.nextOnOrAfter(DateTime(2027, 1, 2, 23, 45)) ==
+        DateTime.utc(2027, 1, 2),
+    'a local reference uses its civil day',
+  );
   final profile = PersonProfile(
     id: ' demo-01 ',
     name: ' Зразок ',
