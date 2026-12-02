@@ -43,6 +43,11 @@ void checkLocalCore() {
         DateTime.utc(2028, 2, 29),
     'leap-year February 29',
   );
+  check(
+    Birthday(2, 29).nextOnOrAfter(DateTime.utc(2027, 3, 1)) ==
+        DateTime.utc(2028, 2, 29),
+    'next leap-year birthday after the common-year fallback',
+  );
 }
 
 void main() => checkLocalCore();
