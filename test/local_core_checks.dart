@@ -39,6 +39,11 @@ void checkLocalCore() {
     'common-year February 29 policy',
   );
   check(
+    Birthday(2, 29).nextOnOrAfter(DateTime.utc(2027, 2, 28, 23, 59)) ==
+        DateTime.utc(2027, 2, 28),
+    'common-year fallback remains current through its last minute',
+  );
+  check(
     Birthday(2, 29).nextOnOrAfter(DateTime.utc(2028, 1)) ==
         DateTime.utc(2028, 2, 29),
     'leap-year February 29',
